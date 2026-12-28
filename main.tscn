@@ -1,0 +1,27 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://player.gd" id="1"]
+[ext_resource type="Script" path="res://touch_joystick.gd" id="2"]
+
+[sub_resource type="RectangleShape2D" id="1"]
+size = Vector2(64, 64)
+
+[node name="Main" type="Node2D"]
+
+[node name="Player" type="CharacterBody2D" parent="." node_paths=PackedStringArray("joystick")]
+position = Vector2(640, 360)
+motion_mode = 1
+script = ExtResource("1")
+joystick = NodePath("../UI/TouchJoystick")
+
+[node name="Body" type="Polygon2D" parent="Player"]
+color = Color(0.3, 0.7, 1, 1)
+polygon = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+shape = SubResource("1")
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="TouchJoystick" type="Node2D" parent="UI"]
+script = ExtResource("2")
